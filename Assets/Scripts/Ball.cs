@@ -5,7 +5,7 @@ using TMPro;
 public class Ball : MonoBehaviour
 {
     public float size = 1.0f;
-    float speed = 0.2f;
+    public float speed = 0.2f;
     int score = 10;
     int live = 5;
 
@@ -15,6 +15,8 @@ public class Ball : MonoBehaviour
     bool isPlaying = true;
     public float minY = -5.5f;
     public float maxVelocity = 15f;
+
+    bool powerUP = false; 
     
 
     Rigidbody2D rb;
@@ -23,6 +25,7 @@ public class Ball : MonoBehaviour
     void Start()
     {
         direction = Vector3.down;
+        rb.linearVelocity = Vector2.down*6.7f;
 
     }
 
@@ -43,7 +46,7 @@ public class Ball : MonoBehaviour
             else
             {
                 transform.position = Vector3.zero;
-                rb.linearVelocity = Vector3.zero;
+                rb.linearVelocity = Vector2.down*6.7f;
                 live--;
                 livesImage[live].SetActive(false);
             }
@@ -54,6 +57,8 @@ public class Ball : MonoBehaviour
         {
             rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxVelocity); 
         }
+
+
     }
 
 
@@ -64,6 +69,15 @@ public class Ball : MonoBehaviour
             Destroy(collision.gameObject);
             score += 10;
             scoreTxt.text = score.ToString("00000");
+        }
+    }
+
+    void Pause()
+    {
+        if (score >= 200) ;
+        {
+            powerUP = true;
+            Debug.Log("test");
         }
     }
 
