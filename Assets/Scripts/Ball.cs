@@ -1,15 +1,21 @@
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using TMPro;
 
 public class Ball : MonoBehaviour
 {
     public float size = 1.0f;
     float speed = 0.2f;
     int score = 10;
+    int live = 5;
+
+    public TextMeshProUGUI scoreTxt;
+    public GameObject[] livesImage; 
     Vector3 direction;
     bool isPlaying = true;
     public float minY = -5.5f;
     public float maxVelocity = 15f;
+    
 
     Rigidbody2D rb;
 
@@ -17,6 +23,7 @@ public class Ball : MonoBehaviour
     void Start()
     {
         direction = Vector3.down;
+
     }
 
     private void Awake()
@@ -28,8 +35,20 @@ public class Ball : MonoBehaviour
     {
         if (transform.position.y < minY)
         {
-            transform.position = Vector3.zero;
-            rb.linearVelocity = Vector3.zero;
+
+            if(live <= -1)
+            {
+                GameOver();
+            }
+            else
+            {
+                transform.position = Vector3.zero;
+                rb.linearVelocity = Vector3.zero;
+                live--;
+                livesImage[live].SetActive(false);
+            }
+
+            
         }
         if (rb.linearVelocity.magnitude > maxVelocity)
         {
@@ -43,7 +62,14 @@ public class Ball : MonoBehaviour
         if(collision.gameObject.CompareTag("Brick"))
         {
             Destroy(collision.gameObject);
+            score += 10;
+            scoreTxt.text = score.ToString("00000");
         }
+    }
+
+    void GameOver()
+    {
+        Debug.Log("GameOver");
     }
 
 }
