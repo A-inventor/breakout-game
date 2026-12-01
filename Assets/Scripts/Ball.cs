@@ -1,6 +1,7 @@
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using TMPro;
+using UnityEngine.Video;
 
 public class Ball : MonoBehaviour
 {
@@ -10,14 +11,18 @@ public class Ball : MonoBehaviour
     int live = 5;
 
     public TextMeshProUGUI scoreTxt;
-    public GameObject[] livesImage; 
+    public GameObject[] livesImage;
+    public GameObject GameOverPanel;
+    
+    
     Vector3 direction;
     bool isPlaying = true;
     public float minY = -5.5f;
     public float maxVelocity = 15f;
+    public float pause;
 
-    bool powerUP = false; 
-    
+    bool powerUP = false;
+
 
     Rigidbody2D rb;
 
@@ -25,7 +30,7 @@ public class Ball : MonoBehaviour
     void Start()
     {
         direction = Vector3.down;
-        rb.linearVelocity = Vector2.down*6.7f;
+        rb.linearVelocity = Vector2.down * 6.7f;
 
     }
 
@@ -39,32 +44,35 @@ public class Ball : MonoBehaviour
         if (transform.position.y < minY)
         {
 
-            if(live <= -1)
+            if (live <= 0)
             {
                 GameOver();
+                GameOverPanel.SetActive(true);
+                Time.timeScale = 0;
+                Destroy(gameObject);
             }
             else
             {
                 transform.position = Vector3.zero;
-                rb.linearVelocity = Vector2.down*6.7f;
+                rb.linearVelocity = Vector2.down * 6.7f;
                 live--;
                 livesImage[live].SetActive(false);
             }
 
-            
+
         }
         if (rb.linearVelocity.magnitude > maxVelocity)
         {
-            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxVelocity); 
+            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxVelocity);
         }
 
 
     }
 
 
-   private void OnCollisionEnter2D(Collision2D collision)
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        if(collision.gameObject.CompareTag("Brick"))
+        if (collision.gameObject.CompareTag("Brick"))
         {
             Destroy(collision.gameObject);
             score += 10;
@@ -72,18 +80,14 @@ public class Ball : MonoBehaviour
         }
     }
 
-    void Pause()
+
+    public void GameOver()
     {
-        if (score >= 200) ;
-        {
-            powerUP = true;
-            Debug.Log("test");
-        }
+        GameOverPanel.SetActive(true);
+        Time.timeScale = 0;
+        Destroy(gameObject);
     }
 
-    void GameOver()
-    {
-        Debug.Log("GameOver");
-    }
+    
 
 }
