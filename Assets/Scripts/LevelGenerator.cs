@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
 public class LevelGenerator : MonoBehaviour
 {
 
@@ -32,8 +31,7 @@ public class LevelGenerator : MonoBehaviour
 
     public void Restart()
     {
-        Time.timeScale = 1.0f;
+        Time.timeScale = 1;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-
 }

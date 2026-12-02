@@ -1,7 +1,7 @@
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using TMPro;
-using UnityEngine.Video;
+using UnityEngine.SceneManagement;
 
 public class Ball : MonoBehaviour
 {
@@ -13,6 +13,7 @@ public class Ball : MonoBehaviour
     public TextMeshProUGUI scoreTxt;
     public GameObject[] livesImage;
     public GameObject GameOverPanel;
+    
     
     
     Vector3 direction;
@@ -47,9 +48,7 @@ public class Ball : MonoBehaviour
             if (live <= 0)
             {
                 GameOver();
-                GameOverPanel.SetActive(true);
-                Time.timeScale = 0;
-                Destroy(gameObject);
+                
             }
             else
             {
@@ -81,13 +80,13 @@ public class Ball : MonoBehaviour
     }
 
 
-    public void GameOver()
+
+    void GameOver()
     {
         GameOverPanel.SetActive(true);
         Time.timeScale = 0;
         Destroy(gameObject);
     }
-
     
 
 }
