@@ -1,11 +1,15 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.SocialPlatforms.Impl;
 public class LevelGenerator : MonoBehaviour
 {
-
+    
     public Vector2Int size;
     public Vector2 offset;
     public GameObject brickPrefab;
+    public GameObject PowerUpPanel;
+    
 
     private void Awake()
     {
@@ -19,19 +23,29 @@ public class LevelGenerator : MonoBehaviour
         }
     }
 
-    void start()
+    void Start()
     {
 
     }
 
-    void update()
+    void Update()
     {
-
+        
     }
+
+
 
     public void Restart()
     {
         Time.timeScale = 1;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+
+
+
+
+    
 }
+
+
+

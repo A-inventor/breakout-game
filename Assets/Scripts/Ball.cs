@@ -1,92 +1,143 @@
-using UnityEditor.Experimental.GraphView;
+
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
 
 public class Ball : MonoBehaviour
 {
-    public float size = 1.0f;
-    public float speed = 0.2f;
-    int score = 10;
-    int live = 5;
+    public float speed = 0.05f;
+    public int score = 10;
+    public int live = 5;
 
     public TextMeshProUGUI scoreTxt;
     public GameObject[] livesImage;
     public GameObject GameOverPanel;
-    
-    
-    
+    public GameObject PausePanel;
+
     Vector3 direction;
-    bool isPlaying = true;
+
     public float minY = -5.5f;
     public float maxVelocity = 15f;
-    public float pause;
-
-    bool powerUP = false;
-
 
     Rigidbody2D rb;
 
+    private bool isGameOver = false;
+    private bool isPaused = false;
 
-    void Start()
-    {
-        direction = Vector3.down;
-        rb.linearVelocity = Vector2.down * 6.7f;
-
-    }
-
-    private void Awake()
+    void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
+    void Start()
+    {
+        Time.timeScale = 1;
+
+        direction = Vector3.down;
+        rb.linearVelocity = Vector2.down * 6.7f;
+
+        GameOverPanel.SetActive(false);
+        PausePanel.SetActive(false);
+    }
+
     void Update()
     {
+
+        if (live <= 0 && GameOverPanel.activeSelf)
+        {
+            if (Input.GetKeyDown(KeyCode.R))
+            {
+                Time.timeScale = 1;
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
+        }
+        
+        
+        if (isGameOver)
+        {
+            return;
+        }
+
+        Pause();
+
+        if (isPaused)
+        {
+            return;
+        }
+
         if (transform.position.y < minY)
         {
-
-            if (live <= 0)
+            if (live > 1)
             {
-                GameOver();
-                
+                live--;
+
+                livesImage[live].SetActive(false);
+
+                transform.position = Vector3.zero;
+                rb.linearVelocity = Vector2.down * 6.7f;
             }
             else
             {
-                transform.position = Vector3.zero;
-                rb.linearVelocity = Vector2.down * 6.7f;
-                live--;
-                livesImage[live].SetActive(false);
+                live = 0;
+
+                if (livesImage.Length > 0)
+                {
+                    livesImage[0].SetActive(false);
+                }
+
+                GameOver();
             }
-
-
         }
+
         if (rb.linearVelocity.magnitude > maxVelocity)
         {
-            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxVelocity);
+            rb.linearVelocity = Vector2.ClampMagnitude(
+                rb.linearVelocity,
+                maxVelocity
+            );
         }
-
-
     }
-
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Brick"))
         {
             Destroy(collision.gameObject);
+
             score += 10;
+
             scoreTxt.text = score.ToString("00000");
         }
     }
 
-
-
     void GameOver()
     {
-        GameOverPanel.SetActive(true);
-        Time.timeScale = 0;
-        Destroy(gameObject);
-    }
-    
+        isGameOver = true;
 
+        GameOverPanel.SetActive(true);
+
+        Time.timeScale = 0;
+
+        
+    }
+
+    void Pause()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            isPaused = true;
+
+            PausePanel.SetActive(true);
+
+            Time.timeScale = 0;
+        }
+        else if (Input.GetKeyDown(KeyCode.Return) && isPaused)
+        {
+            isPaused = false;
+
+            PausePanel.SetActive(false);
+
+            Time.timeScale = 1;
+        }
+    }
 }
