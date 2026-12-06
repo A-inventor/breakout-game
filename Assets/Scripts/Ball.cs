@@ -2,6 +2,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class Ball : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class Ball : MonoBehaviour
     public GameObject[] livesImage;
     public GameObject GameOverPanel;
     public GameObject PausePanel;
+  
 
     Vector3 direction;
 
@@ -38,6 +40,8 @@ public class Ball : MonoBehaviour
 
         GameOverPanel.SetActive(false);
         PausePanel.SetActive(false);
+
+        
     }
 
     void Update()
@@ -98,6 +102,8 @@ public class Ball : MonoBehaviour
         }
     }
 
+
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Brick"))
@@ -107,6 +113,8 @@ public class Ball : MonoBehaviour
             score += 10;
 
             scoreTxt.text = score.ToString("00000");
+
+            
         }
     }
 
