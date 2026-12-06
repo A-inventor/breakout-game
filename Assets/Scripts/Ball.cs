@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class Ball : MonoBehaviour
 {
-    public float speed = 0.05f;
+    public float speed = 0.005f;
     public int score = 10;
     public int live = 5;
 
@@ -51,8 +51,8 @@ public class Ball : MonoBehaviour
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             }
         }
-        
-        
+
+
         if (isGameOver)
         {
             return;
@@ -74,7 +74,7 @@ public class Ball : MonoBehaviour
                 livesImage[live].SetActive(false);
 
                 transform.position = Vector3.zero;
-                rb.linearVelocity = Vector2.down * 6.7f;
+                rb.linearVelocity = Vector2.down * speed;
             }
             else
             {
@@ -118,7 +118,7 @@ public class Ball : MonoBehaviour
 
         Time.timeScale = 0;
 
-        
+
     }
 
     void Pause()
