@@ -9,6 +9,7 @@ public class LevelGenerator : MonoBehaviour
     public Vector2 offset;
     public GameObject brickPrefab;
     public GameObject PowerUpPanel;
+    public Gradient gradient;
     
 
     private void Awake()
@@ -19,6 +20,7 @@ public class LevelGenerator : MonoBehaviour
             {
                 GameObject newBrick = Instantiate(brickPrefab, transform);
                 newBrick.transform.position = transform.position + new Vector3((float)((size.x - 1) * .5f - i) * offset.x, j * offset.y, 0);
+                newBrick.GetComponent<SpriteRenderer>().color = gradient.Evaluate((float)j / (size.y - 1));
             }
         }
     }
@@ -32,17 +34,6 @@ public class LevelGenerator : MonoBehaviour
     {
         
     }
-
-
-
-    public void Restart()
-    {
-        Time.timeScale = 1;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }
-
-
-
 
     
 }
