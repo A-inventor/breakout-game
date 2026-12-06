@@ -1,4 +1,5 @@
 
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class BallSpawnerBehaviour : MonoBehaviour
@@ -27,7 +28,7 @@ public class BallSpawnerBehaviour : MonoBehaviour
         extraBallSpawned = true;
 
         ballClone = Instantiate(ball);
-
+        ballClone.isClone = true;
         ballClone.transform.position = transform.position;
 
         ballClone.gameObject.SetActive(true);

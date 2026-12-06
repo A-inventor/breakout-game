@@ -14,7 +14,7 @@ public class Ball : MonoBehaviour
     public GameObject[] livesImage;
     public GameObject GameOverPanel;
     public GameObject PausePanel;
-  
+    public bool isClone = false;
 
     Vector3 direction;
 
@@ -23,8 +23,10 @@ public class Ball : MonoBehaviour
 
     Rigidbody2D rb;
 
-    private bool isGameOver = false;
-    private bool isPaused = false;
+     bool isGameOver = false;
+    bool isPaused = false;
+
+
 
     void Awake()
     {
@@ -71,6 +73,12 @@ public class Ball : MonoBehaviour
 
         if (transform.position.y < minY)
         {
+            if (isClone)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             if (live > 1)
             {
                 live--;
@@ -90,7 +98,9 @@ public class Ball : MonoBehaviour
                 }
 
                 GameOver();
-            }
+            
+        
+    }
         }
 
         if (rb.linearVelocity.magnitude > maxVelocity)
