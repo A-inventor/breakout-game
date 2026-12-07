@@ -35,6 +35,7 @@ public class Ball : MonoBehaviour
 
     public bool isGameWon = false;
     public bool isClone = false;
+    public bool ExtraLife = false;
 
     // when the game starts the ball is assigned the ridgetbody and the number of bricks are counted 
     void Awake()
@@ -82,7 +83,16 @@ public class Ball : MonoBehaviour
             }
 
             return;
+
+            if (score > 400)
+            {
+                ExtraLife = true;
+                live++;
+                livesImage[live].SetActive(true);
+
+            }
         }
+        
 
         // if the player is dead and the game over panel is active then they can press R to restart the game 
         if (live <= 0 && GameOverPanel.activeSelf)
