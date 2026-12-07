@@ -8,7 +8,7 @@ public class Ball : MonoBehaviour
 {
     
     // each of these defines the variable allowing it to be used later in the code
-    public float speed = 0.005f;
+    public float speed;
     public int score = 10;
     public int live = 5;
 
@@ -18,6 +18,7 @@ public class Ball : MonoBehaviour
     public GameObject[] livesImage;
     public GameObject GameOverPanel;
     public GameObject PausePanel;
+    public GameObject IntroPanel;
     public ParticleSystem hitParticles;
 
 
@@ -48,17 +49,31 @@ public class Ball : MonoBehaviour
         Time.timeScale = 1;
 
         direction = Vector3.down;
-        rb.linearVelocity = Vector2.down * 5f;
+        rb.linearVelocity = Vector2.down * speed;
 
         GameOverPanel.SetActive(false);
         PausePanel.SetActive(false);
-
+        IntroPanel.SetActive(true);
+       
         
+
+
     }
 
     // this checks if the live is less than 0 if it is then it will reset the level by pressing "R"
     void Update()
     {
+
+        if (IntroPanel.activeSelf)
+        {
+            Time.timeScale = 0;
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                Time.timeScale = 1;
+                IntroPanel.SetActive(false);
+            }
+        }
+
 
         if (live <= 0 && GameOverPanel.activeSelf)
         {
