@@ -1301,11 +1301,11 @@ EdgeCollider2D:
   m_Offset: {x: 0, y: 0}
   m_EdgeRadius: 0
   m_Points:
-  - {x: -9.564445, y: -0.9730964}
-  - {x: -9.560818, y: 9.184146}
+  - {x: -8.373088, y: -0.76129913}
+  - {x: -8.369463, y: 9.237096}
   - {x: -6.6064506, y: 9.233349}
-  - {x: 9.809021, y: 9.164342}
-  - {x: 9.786186, y: -0.86439514}
+  - {x: 8.328637, y: 9.224767}
+  - {x: 8.366228, y: -0.77375984}
   m_AdjacentStartPoint: {x: 0, y: 0}
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0
@@ -4405,7 +4405,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1654059702
 RectTransform:
   m_ObjectHideFlags: 0
