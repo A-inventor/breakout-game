@@ -1,91 +1,94 @@
-
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class Ball : MonoBehaviour
 {
-    
-    // each of these defines the variable allowing it to be used later in the code
     public float speed;
     public int score = 10;
     public int live = 5;
 
+    private int brickCount;
 
-    // these refernce aspects used in unity like the images and text allowing it to be changed in the code
     public TextMeshProUGUI scoreTxt;
     public GameObject[] livesImage;
+
     public GameObject GameOverPanel;
     public GameObject PausePanel;
     public GameObject IntroPanel;
+    public GameObject YouWinPanel;
+    public GameObject PowerUpPanel;
+
     public ParticleSystem hitParticles;
-
-
-
-    Vector3 direction;
 
     public float minY = -5.5f;
     public float maxVelocity = 15f;
 
-    Rigidbody2D rb;
+    private Rigidbody2D rb;
 
-    // sets all my true or false values to false so later on they can be changed
     bool isGameOver = false;
     bool isPaused = false;
+
+    public bool isGameWon = false;
     public bool isClone = false;
 
-
-    
-    
-    // when the code starts the  
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        LevelGenerator generator = FindAnyObjectByType<LevelGenerator>();
+
+        if (generator != null)
+        {
+            brickCount = generator.size.x * generator.size.y;
+            Debug.Log("Starting Bricks: " + brickCount);
+        }
     }
 
     void Start()
     {
         Time.timeScale = 1;
 
-        direction = Vector3.down;
         rb.linearVelocity = Vector2.down * speed;
 
         GameOverPanel.SetActive(false);
         PausePanel.SetActive(false);
         IntroPanel.SetActive(true);
-       
-        
+        YouWinPanel.SetActive(false);
 
-
+        if (PowerUpPanel != null)
+        {
+            PowerUpPanel.SetActive(false);
+        }
     }
 
-    // this checks if the live is less than 0 if it is then it will reset the level by pressing "R"
     void Update()
     {
-
         if (IntroPanel.activeSelf)
         {
             Time.timeScale = 0;
-            if (Input.GetKeyDown(KeyCode.E))
+
+            if (Input.GetKeyDown(KeyCode.Escape))
             {
                 Time.timeScale = 1;
                 IntroPanel.SetActive(false);
             }
+
+            return;
         }
-    
 
         if (live <= 0 && GameOverPanel.activeSelf)
         {
             if (Input.GetKeyDown(KeyCode.R))
             {
                 Time.timeScale = 1;
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                SceneManager.LoadScene(
+                    SceneManager.GetActiveScene().buildIndex
+                );
             }
         }
 
-
-        if (isGameOver)
+        if (isGameOver || isGameWon)
         {
             return;
         }
@@ -97,7 +100,6 @@ public class Ball : MonoBehaviour
             return;
         }
 
-        // this destroys the clone ball if it goes below minY
         if (transform.position.y < minY)
         {
             if (isClone)
@@ -106,7 +108,6 @@ public class Ball : MonoBehaviour
                 return;
             }
 
-            // this 
             if (live > 1)
             {
                 live--;
@@ -126,39 +127,55 @@ public class Ball : MonoBehaviour
                 }
 
                 GameOver();
-            
-        
-    }
+            }
         }
 
         if (rb.linearVelocity.magnitude > maxVelocity)
         {
-            rb.linearVelocity = Vector2.ClampMagnitude(
-                rb.linearVelocity,
-                maxVelocity
-            );
+            rb.linearVelocity =
+                Vector2.ClampMagnitude(rb.linearVelocity, maxVelocity);
         }
     }
-
-
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Brick"))
         {
+            ContactPoint2D contact = collision.GetContact(0);
+
+            ParticleSystem ps = Instantiate(
+                hitParticles,
+                contact.point,
+                Quaternion.identity
+            );
+
+            ps.Play();
+
             Destroy(collision.gameObject);
 
             score += 10;
-
             scoreTxt.text = score.ToString("00000");
 
+            brickCount--;
 
-            ContactPoint2D contact = collision.GetContact(0);
-            ParticleSystem ps = Instantiate(hitParticles, contact.point,
-            Quaternion.identity);
-            ps.Play();
+            Debug.Log("Bricks Remaining: " + brickCount);
 
+            if (brickCount <= 0)
+            {
+                WinGame();
+            }
         }
+    }
+
+    void WinGame()
+    {
+        isGameWon = true;
+
+        Debug.Log("YOU WIN!");
+
+        YouWinPanel.SetActive(true);
+
+        Time.timeScale = 0;
     }
 
     void GameOver()
@@ -168,13 +185,11 @@ public class Ball : MonoBehaviour
         GameOverPanel.SetActive(true);
 
         Time.timeScale = 0;
-
-
     }
 
     void Pause()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.P))
         {
             isPaused = true;
 

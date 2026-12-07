@@ -44,5 +44,10 @@ public class BallSpawnerBehaviour : MonoBehaviour
         ballClone.transform.position = transform.position;
 
         ballClone.gameObject.SetActive(true);
+        Renderer renderer = ballClone.GetComponent<Renderer>();
+        if (renderer != null)
+        {
+            renderer.material.color = Color.green;
+        }
     }
 }

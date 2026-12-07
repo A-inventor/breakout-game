@@ -8,7 +8,7 @@ public class LevelGenerator : MonoBehaviour
     public Vector2Int size;
     public Vector2 offset;
     public GameObject brickPrefab;
-    public GameObject PowerUpPanel;
+ 
     public Gradient gradient;
     
 
