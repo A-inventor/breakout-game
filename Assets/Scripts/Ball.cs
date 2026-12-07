@@ -73,7 +73,7 @@ public class Ball : MonoBehaviour
                 IntroPanel.SetActive(false);
             }
         }
-
+    
 
         if (live <= 0 && GameOverPanel.activeSelf)
         {
