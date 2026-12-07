@@ -91,6 +91,8 @@ public class Ball : MonoBehaviour
                 livesImage[live].SetActive(true);
 
             }
+
+
         }
         
 
@@ -189,6 +191,26 @@ public class Ball : MonoBehaviour
                 WinGame();
             }
         }
+    }
+
+    public void TimerGameOver()
+    {
+        if (isGameOver || isGameWon)
+        {
+            return;
+        }
+
+        live = 0;
+
+        if (livesImage.Length > 0)
+        {
+            for (int i = 0; i < livesImage.Length; i++)
+            {
+                livesImage[i].SetActive(false);
+            }
+        }
+
+        GameOver();
     }
 
     //when the player wins the game a message will go to the console and the win panel will be sent to display and the game will pause 
