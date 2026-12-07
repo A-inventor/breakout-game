@@ -6,15 +6,21 @@ using UnityEngine.UI;
 
 public class Ball : MonoBehaviour
 {
+    
+    // each of these defines the variable allowing it to be used later in the code
     public float speed = 0.005f;
     public int score = 10;
     public int live = 5;
 
+
+    // these refernce aspects used in unity like the images and text allowing it to be changed in the code
     public TextMeshProUGUI scoreTxt;
     public GameObject[] livesImage;
     public GameObject GameOverPanel;
     public GameObject PausePanel;
-    public bool isClone = false;
+    public ParticleSystem hitParticles;
+
+
 
     Vector3 direction;
 
@@ -23,11 +29,15 @@ public class Ball : MonoBehaviour
 
     Rigidbody2D rb;
 
-     bool isGameOver = false;
+    // sets all my true or false values to false so later on they can be changed
+    bool isGameOver = false;
     bool isPaused = false;
+    public bool isClone = false;
 
 
-
+    
+    
+    // when the code starts the  
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -38,7 +48,7 @@ public class Ball : MonoBehaviour
         Time.timeScale = 1;
 
         direction = Vector3.down;
-        rb.linearVelocity = Vector2.down * 6.7f;
+        rb.linearVelocity = Vector2.down * 5f;
 
         GameOverPanel.SetActive(false);
         PausePanel.SetActive(false);
@@ -46,6 +56,7 @@ public class Ball : MonoBehaviour
         
     }
 
+    // this checks if the live is less than 0 if it is then it will reset the level by pressing "R"
     void Update()
     {
 
@@ -71,6 +82,7 @@ public class Ball : MonoBehaviour
             return;
         }
 
+        // this destroys the clone ball if it goes below minY
         if (transform.position.y < minY)
         {
             if (isClone)
@@ -79,6 +91,7 @@ public class Ball : MonoBehaviour
                 return;
             }
 
+            // this 
             if (live > 1)
             {
                 live--;
@@ -124,7 +137,12 @@ public class Ball : MonoBehaviour
 
             scoreTxt.text = score.ToString("00000");
 
-            
+
+            ContactPoint2D contact = collision.GetContact(0);
+            ParticleSystem ps = Instantiate(hitParticles, contact.point,
+            Quaternion.identity);
+            ps.Play();
+
         }
     }
 

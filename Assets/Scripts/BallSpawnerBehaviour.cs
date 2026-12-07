@@ -1,6 +1,7 @@
 
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BallSpawnerBehaviour : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class BallSpawnerBehaviour : MonoBehaviour
     private Ball ballClone;
     private Ball originalBall;
     private bool extraBallSpawned = false;
+    public GameObject PowerUpPanel;
 
     void Start()
     {
@@ -17,9 +19,19 @@ public class BallSpawnerBehaviour : MonoBehaviour
 
     void Update()
     {
+
+        PowerUpPanel.SetActive(false);
+
         if (originalBall != null && originalBall.score > 200 && !extraBallSpawned)
         {
-            SpawnBall();
+            PowerUpPanel.SetActive(true);
+
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                SpawnBall();
+                PowerUpPanel.SetActive(false);
+            }
+
         }
     }
 
